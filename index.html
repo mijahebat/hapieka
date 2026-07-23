@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Secret Birthday Vault 🔒</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #ff2a5f;
+      --bg: #0d0e15;
+      --card-bg: #161925;
+      --accent: #00f0ff;
+    }
+
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+      font-family: 'Space Grotesk', sans-serif; 
+    }
+
+    body { 
+      background: var(--bg); 
+      color: #fff; 
+      overflow-x: hidden; 
+    }
+
+    /* TIMER BAR */
+    .timer-bar {
+      background: rgba(255, 42, 95, 0.1);
+      border-bottom: 1px solid var(--primary);
+      text-align: center;
+      padding: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+ 
+    .lock-screen {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .lock-box {
+      background: var(--card-bg);
+      padding: 40px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .lock-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 15px 0;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: #000;
+      color: #fff;
+      text-align: center;
+      font-size: 1.2rem;
+      outline: none;
+    }
+
+    .lock-box button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.2s;
+    }
+
+    .lock-box button:hover {
+      transform: scale(1.02);
+    }
+
+    #secretContent {
+      display: none;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* BENTO GRID 8 PHOTOS */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .bento-item {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 15px;
+      border: 1px solid rgba(255,255,255,0.05);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .bento-item:hover { 
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 20px rgba(0, 240, 255, 0.1);
+    }
+
+    .bento-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .bento-item .note {
+      font-family: 'Caveat', cursive;
+      font-size: 1.7rem;
+      color: var(--accent);
+      margin-top: 10px;
+    }
+
+    .hidden-story {
+      display: none;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    /* FINAL WISH BOX */
+    .final-wish {
+      background: linear-gradient(135deg, #1f1225, #161925);
+      border: 2px dashed var(--primary);
+      padding: 30px;
+      border-radius: 20px;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .final-wish h2 { color: var(--primary); margin-bottom: 15px; }
+  </style>
+</head>
+<body>
+
+  <!-- TIMER BAR -->
+  <div class="timer-bar" id="timerBar">
+    ⏳ Countdown: <span id="countdown">Loading...</span>
+  </div>
+
+  <!-- UNLOCK SCREEN -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-box">
+      <h2>🔒 Restricted Area</h2>
+      <p style="font-size: 0.85rem; color: #888; margin-top: 5px;">password dia bday orang yang buat nimm!</p>
+      <input type="password" id="passInput" placeholder="KOD RAHSIA">
+      <button onclick="unlock()">UNLOCK SURPRISE 🔑</button>
+      <p id="errorMsg" style="color: var(--primary); font-size: 0.8rem; margin-top: 10px;"></p>
+    </div>
+  </div>
+
+  <!-- HIDDEN CONTENT -->
+  <div id="secretContent">
+    <h1 style="text-align: center; font-size: 2.5rem; color: var(--accent);">HAPPY BIRTHDAY,EKA CAYANGGG! 🎉</h1>
+    <p style="text-align: center; color: #888;">GAMBAR TU BOLEH TEKAN BTW!</p>
+
+    <div class="bento-grid">
+      <!-- 1. DAPPING -->
+      <div class="bento-item" onclick="toggleStory(this)">
+        <img src="balikbb.jpeg" alt="Dapping">
+        <div class="note">bukit bintang togetherr</div>
+        <div class="hidden-story">nim waktu kita balik darim bukit bintangm AHHHAHAH!</div>
+      </div>
+
+      <!-- 2. IMG_0241 -->
+      <div class="bento-item" onclick="toggleStory(this)">
+        <img src="img/ekatembam.jpeg" alt="Memory 2">
+        <div class="note">NI IMUT</div>
+        <div class="hidden-story">GAMBAR NI IMUT.</div>
+      </div>
+
+      <!-- 3. IMG_0816 -->
+      <div class="bento-item" onclick="toggleStory(this)">
+        <img src="img/insomniaks.jpeg" alt="Memory 3">
+        <div class="note">TENGOK IMSONIAKS</div>
+        <div class="hidden-story">walaupun aku malu tapi takpem.</div>
+      </div>
+
+      <!-- 4. IMG_5742 -->
+      <div class="bento-item" onclick="toggleStory(this)">
+        <img src="img/ekaanime.jpeg" alt="Memory 4">
+        <div class="note">DATING CECAMAA</div>
+        <div class="hidden-story">NIM WAKTU KITA NAK GI KL SECARA TETIBA.</div>
+      </div>
+
+      <!-- 5. IMG_5776 -->
+      <div class="bento-item" onclick="toggleStory(this)">
+        <img src="img/sado.jpeg" alt="Memory 5">
+        <div class="note">EKA SADOO✨</div>
+        <div class="hidden-story">nim kita beli baju raya awakk.</div>
+      </div>
+
+      <!-- 6. kena saman -->
+      <div class="bento-item" onclick="toggleStory(this)">
+        <img src="img/kena saman.jpg" alt="Kena Saman">
+        <div class="note">erm disaman 🚨</div>
+        <div class="hidden-story">ish aku kurang suka moment nim! </div>
+      </div>
+
+      <!-- 7. IMG_0822 -->
+      <div class="bento-item" onclick="toggleStory(this)">
+        <img src="img/balik.jpeg" alt="Memory 7">
+        <div class="note">balik dari rawangg🤪</div>
+        <div class="hidden-story">ni lepas kita dah habis rushing cari teket naik tren btw tiket tren kau buruk do eka aku taktau cane kau jaga.</div>
+      </div>
+
+      <!-- 8. IMG_6100 -->
+      <div class="bento-item" onclick="toggleStory(this)">
+        <img src="img/tatapan.jpeg" alt="Memory 8">
+        <div class="note">Throwback Moment ⌛</div>
+        <div class="hidden-story">aku taktau ni bila tapi aku terjumpa HAHAHAHAHAHAHA.</div>
+      </div>
+    </div>
+
+    <!-- MAIN WISH -->
+    <div class="final-wish">
+      <h2>A Wish From The Heart 💌</h2>
+      <p>selamat bday abbyy ! thanks sebab sentiasa ada, layan perangai cayem walupun awak selalu menyakiti dan mengugut saya, saya tetap cayang awakk. Semoga panjang umur, murah rezeki, dan berjaya dunia akhirat! SEMOGA SEMUA ORANG TAK BUAT AWAK MARAHH 🎂🔥</p>
+    </div>
+  </div>
+
+  <script>
+    // 1. SYSTEM UNLOCK (Passcode = 2904)
+    function unlock() {
+      const code = document.getElementById("passInput").value;
+      if (code === "2904") {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("secretContent").style.display = "block";
+        confetti({ particleCount: 180, spread: 90, origin: { y: 0.5 } });
+      } else {
+        document.getElementById("errorMsg").innerText = "Kod salah la wei! Tarikh lahir siapa kau bantai ni? 😜";
+      }
+    }
+
+    // 2. TOGGLE STORY
+    function toggleStory(element) {
+      const story = element.querySelector('.hidden-story');
+      if (story.style.display === "block") {
+        story.style.display = "none";
+      } else {
+        story.style.display = "block";
+      }
+    }
+
+    // 3. COUNTDOWN TIMER
+    const targetDate = new Date("JUL 24, 2026 00:00:00").getTime();
+    setInterval(function() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        document.getElementById("countdown").innerText = `${days} Hari ${hours} Jam lagi!`;
+      } else {
+        document.getElementById("countdown").innerText = "HARI NI HARI LAHIR DIA! 🥳";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
